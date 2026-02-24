@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import {
   Zap, Droplets, Flame, Paintbrush, Wrench, LayoutGrid, Hammer, ClipboardCheck,
 } from "lucide-react";
+import servicesBg from "@/assets/services-bg.jpg";
 
 const categories = [
   {
@@ -88,19 +89,31 @@ const categories = [
 
 const Services = () => {
   return (
-    <section id="servicos" className="section-padding bg-background">
-      <div className="container mx-auto">
+    <section
+      id="servicos"
+      className="section-padding relative"
+      style={{
+        backgroundImage: `url(${servicesBg})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+      }}
+    >
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-primary/90" />
+
+      <div className="container mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary mb-4">
+          <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
             Nossos serviços
           </h2>
           <div className="w-16 h-1 bg-secondary mx-auto mb-6 rounded-full" />
-          <p className="max-w-2xl mx-auto text-muted-foreground">
+          <p className="max-w-2xl mx-auto text-primary-foreground/70">
             Atuamos de forma integrada, oferecendo soluções técnicas organizadas e profissionais para residências, condomínios e empresas.
           </p>
         </motion.div>
@@ -113,15 +126,15 @@ const Services = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.05 }}
-              className="group bg-card rounded-xl p-6 border border-border hover:border-secondary/40 hover:shadow-lg transition-all"
+              className="group bg-card/10 backdrop-blur-sm rounded-xl p-6 border border-primary-foreground/10 hover:border-secondary/40 hover:bg-card/20 transition-all"
             >
-              <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-secondary/20 transition-colors">
+              <div className="w-12 h-12 bg-secondary/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-secondary/30 transition-colors">
                 <cat.icon className="text-secondary" size={24} />
               </div>
-              <h3 className="font-heading font-bold text-primary mb-3">{cat.title}</h3>
+              <h3 className="font-heading font-bold text-primary-foreground mb-3">{cat.title}</h3>
               <ul className="space-y-1.5">
                 {cat.items.map((item) => (
-                  <li key={item} className="text-sm text-muted-foreground flex items-start gap-2">
+                  <li key={item} className="text-sm text-primary-foreground/70 flex items-start gap-2">
                     <span className="text-secondary mt-1 text-xs">●</span>
                     {item}
                   </li>
@@ -136,10 +149,10 @@ const Services = () => {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="mt-12 bg-primary/5 rounded-xl p-6 md:p-8 text-center"
+          className="mt-12 bg-secondary/10 backdrop-blur-sm rounded-xl p-6 md:p-8 text-center border border-secondary/20"
         >
-          <h3 className="font-heading font-bold text-primary mb-2">Também fornecemos materiais</h3>
-          <p className="text-muted-foreground text-sm max-w-xl mx-auto">
+          <h3 className="font-heading font-bold text-primary-foreground mb-2">Também fornecemos materiais</h3>
+          <p className="text-primary-foreground/70 text-sm max-w-xl mx-auto">
             Oferecemos a revenda de produtos da área da construção civil que complementam nossos serviços, criando um ecossistema completo de mão de obra e material para maior comodidade.
           </p>
         </motion.div>

@@ -1,10 +1,23 @@
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Clock, Instagram } from "lucide-react";
+import contactBg from "@/assets/contact-bg.jpg";
 
 const Contact = () => {
   return (
-    <section id="contato" className="section-padding bg-primary">
-      <div className="container mx-auto">
+    <section
+      id="contato"
+      className="section-padding relative"
+      style={{
+        backgroundImage: `url(${contactBg})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+      }}
+    >
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-primary/92" />
+
+      <div className="container mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
