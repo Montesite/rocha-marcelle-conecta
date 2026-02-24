@@ -87,7 +87,8 @@ const Header = () => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.75 }}
             onClick={() => { setIsOpen(false); navigate("/vitrine"); }}
-            className="flex items-center gap-1.5 text-secondary hover:text-secondary/80 font-semibold text-sm tracking-wide transition-colors"
+            className="flex items-center gap-1.5 text-secondary hover:text-secondary/80 font-semibold text-sm tracking-wide transition-all duration-300 hover:drop-shadow-[0_0_8px_hsl(var(--secondary)/0.6)]"
+            whileHover={{ scale: 1.08 }}
           >
             <ShoppingBag size={16} />
             Vitrine
