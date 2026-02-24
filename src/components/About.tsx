@@ -23,8 +23,8 @@ const About = () => {
         backgroundAttachment: "fixed",
       }}
     >
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-background/95" />
+      {/* Overlay escuro */}
+      <div className="absolute inset-0 bg-black/75" />
 
       <div className="container mx-auto relative z-10">
         <motion.div
@@ -34,11 +34,11 @@ const About = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary mb-4">
+          <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
             Sobre a empresa
           </h2>
           <div className="w-16 h-1 bg-secondary mx-auto mb-6 rounded-full" />
-          <p className="max-w-3xl mx-auto text-muted-foreground leading-relaxed">
+          <p className="max-w-3xl mx-auto text-primary-foreground/80 leading-relaxed">
             A Rocha & Marcelle Serviços nasceu da união entre experiência técnica, visão empreendedora e compromisso com excelência.
             Fundada por Magno S. Rocha e sua esposa, a empresa oferece soluções completas em manutenção e melhorias para residências, condomínios e empresas.
           </p>
@@ -50,15 +50,15 @@ const About = () => {
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="bg-card p-8 rounded-xl shadow-lg border border-border"
+            className="bg-black/30 backdrop-blur-sm p-8 rounded-xl shadow-lg border border-primary-foreground/10"
           >
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center">
+              <div className="w-12 h-12 bg-secondary/20 rounded-lg flex items-center justify-center">
                 <Target className="text-secondary" size={24} />
               </div>
-              <h3 className="text-xl font-heading font-bold text-primary">Missão</h3>
+              <h3 className="text-xl font-heading font-bold text-primary-foreground">Missão</h3>
             </div>
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-primary-foreground/80 leading-relaxed">
               Encantar nossos clientes com atendimento excepcional, com a melhor experiência de contratação de serviços e com entrega de resultados que gerem momentos marcantes em suas vidas.
             </p>
           </motion.div>
@@ -67,15 +67,15 @@ const About = () => {
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="bg-card p-8 rounded-xl shadow-lg border border-border"
+            className="bg-black/30 backdrop-blur-sm p-8 rounded-xl shadow-lg border border-primary-foreground/10"
           >
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center">
+              <div className="w-12 h-12 bg-secondary/20 rounded-lg flex items-center justify-center">
                 <Eye className="text-secondary" size={24} />
               </div>
-              <h3 className="text-xl font-heading font-bold text-primary">Visão</h3>
+              <h3 className="text-xl font-heading font-bold text-primary-foreground">Visão</h3>
             </div>
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-primary-foreground/80 leading-relaxed">
               Ser a maior referência em prestação de serviços de manutenção do Brasil.
             </p>
           </motion.div>
@@ -90,7 +90,7 @@ const About = () => {
         >
           <div className="flex items-center justify-center gap-2 mb-4">
             <Heart className="text-secondary" size={24} />
-            <h3 className="text-2xl font-heading font-bold text-primary">Nossos valores</h3>
+            <h3 className="text-2xl font-heading font-bold text-primary-foreground">Nossos valores</h3>
           </div>
         </motion.div>
 
@@ -102,10 +102,10 @@ const About = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="bg-card p-6 rounded-lg border border-border hover:shadow-md hover:border-secondary/30 transition-all"
+              className="bg-black/30 backdrop-blur-sm p-6 rounded-lg border border-primary-foreground/10 hover:shadow-md hover:border-secondary/30 transition-all"
             >
-              <h3 className="font-heading font-semibold text-primary mb-2">{v.title}</h3>
-              <p className="text-sm text-muted-foreground">{v.desc}</p>
+              <h3 className="font-heading font-semibold text-primary-foreground mb-2">{v.title}</h3>
+              <p className="text-sm text-primary-foreground/70">{v.desc}</p>
             </motion.div>
           ))}
         </div>

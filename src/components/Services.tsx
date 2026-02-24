@@ -99,8 +99,8 @@ const Services = () => {
         backgroundAttachment: "fixed",
       }}
     >
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-primary/90" />
+      {/* Overlay escuro */}
+      <div className="absolute inset-0 bg-black/80" />
 
       <div className="container mx-auto relative z-10">
         <motion.div

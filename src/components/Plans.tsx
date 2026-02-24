@@ -14,8 +14,8 @@ const Plans = () => {
         backgroundAttachment: "fixed",
       }}
     >
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-background/93" />
+      {/* Overlay escuro */}
+      <div className="absolute inset-0 bg-black/70" />
 
       <div className="container mx-auto relative z-10">
         <motion.div
@@ -24,11 +24,11 @@ const Plans = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary mb-4">
+          <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
             Clube de descontos
           </h2>
           <div className="w-16 h-1 bg-secondary mx-auto mb-6 rounded-full" />
-          <p className="max-w-2xl mx-auto text-muted-foreground">
+          <p className="max-w-2xl mx-auto text-primary-foreground/80">
             Assine nosso clube e tenha acesso a descontos exclusivos em serviços e materiais de manutenção.
           </p>
         </motion.div>
@@ -39,7 +39,7 @@ const Plans = () => {
           viewport={{ once: true }}
           className="max-w-md mx-auto"
         >
-          <div className="relative bg-card rounded-2xl shadow-xl border-2 border-secondary overflow-hidden">
+          <div className="relative bg-black/40 backdrop-blur-sm rounded-2xl shadow-xl border-2 border-secondary overflow-hidden">
             {/* Badge */}
             <div className="bg-secondary text-secondary-foreground text-center py-2 font-heading font-bold text-sm flex items-center justify-center gap-2">
               <Star size={16} />
@@ -47,12 +47,12 @@ const Plans = () => {
             </div>
 
             <div className="p-8">
-              <h3 className="font-heading font-bold text-primary text-2xl mb-2">
+              <h3 className="font-heading font-bold text-primary-foreground text-2xl mb-2">
                 Clube de manutenção
               </h3>
               <div className="flex items-baseline gap-1 mb-6">
                 <span className="text-4xl font-heading font-bold text-secondary">R$ 39,90</span>
-                <span className="text-muted-foreground text-sm">/mês</span>
+                <span className="text-primary-foreground/60 text-sm">/mês</span>
               </div>
 
               <ul className="space-y-3 mb-8">
@@ -63,7 +63,7 @@ const Plans = () => {
                   "Manutenção preventiva e corretiva",
                   "Atendimento prioritário",
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-foreground">
+                  <li key={item} className="flex items-start gap-3 text-sm text-primary-foreground/90">
                     <Check className="text-secondary shrink-0 mt-0.5" size={18} />
                     {item}
                   </li>
