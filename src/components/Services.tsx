@@ -118,14 +118,16 @@ const Services = () => {
                 Além dos nossos serviços, oferecemos uma linha completa de produtos da construção civil. Confira nossa vitrine e encontre tudo o que precisa em um só lugar.
               </p>
             </div>
-            <Link
-              to="/vitrine"
-              className="group inline-flex items-center gap-3 bg-secondary text-secondary-foreground font-bold px-8 py-4 rounded-xl text-lg hover:brightness-110 hover:scale-105 transition-all duration-300 hover-glow shrink-0"
-            >
-              <ShoppingBag size={22} />
-              Conferir vitrine
-              <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
+            <motion.div whileHover={{ scale: 1.08, y: -4 }} whileTap={{ scale: 0.95 }} className="shrink-0">
+              <Link
+                to="/vitrine"
+                className="group inline-flex items-center gap-3 bg-secondary text-secondary-foreground font-bold px-8 py-4 rounded-xl text-lg hover:brightness-110 hover:shadow-[0_8px_30px_hsl(var(--secondary)/0.5)] transition-all duration-300"
+              >
+                <ShoppingBag size={22} className="group-hover:rotate-12 transition-transform duration-300" />
+                Conferir vitrine
+                <ArrowRight size={20} className="group-hover:translate-x-2 transition-transform duration-300" />
+              </Link>
+            </motion.div>
           </div>
         </motion.div>
       </div>

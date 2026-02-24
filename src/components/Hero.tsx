@@ -98,13 +98,15 @@ const Hero = () => {
             >
               Nossos serviços
             </button>
-            <Link
-              to="/vitrine"
-              className="inline-flex items-center justify-center gap-2 bg-primary-foreground/10 border-2 border-secondary/50 text-secondary font-semibold px-6 py-3 sm:px-8 sm:py-4 rounded-lg text-base sm:text-lg hover:bg-secondary/20 hover:border-secondary transition-all duration-300"
-            >
-              <ShoppingBag size={20} />
-              Ver produtos
-            </Link>
+            <motion.div whileHover={{ scale: 1.07 }} whileTap={{ scale: 0.95 }}>
+              <Link
+                to="/vitrine"
+                className="inline-flex items-center justify-center gap-2 bg-primary-foreground/10 border-2 border-secondary/50 text-secondary font-semibold px-6 py-3 sm:px-8 sm:py-4 rounded-lg text-base sm:text-lg hover:bg-secondary/20 hover:border-secondary hover:shadow-[0_0_24px_hsl(var(--secondary)/0.4)] transition-all duration-300"
+              >
+                <ShoppingBag size={20} />
+                Ver produtos
+              </Link>
+            </motion.div>
           </motion.div>
 
           {/* Trust badges */}
