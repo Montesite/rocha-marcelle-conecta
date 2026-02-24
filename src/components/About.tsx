@@ -1,0 +1,104 @@
+import { motion } from "framer-motion";
+import { Target, Eye, Heart } from "lucide-react";
+
+const values = [
+  { title: "Clientes", desc: "Encantamos nossos clientes com experiências extraordinárias." },
+  { title: "Resultados", desc: "Somos comprometidos e responsáveis com cada entrega." },
+  { title: "Sentimento de dono", desc: "Trabalhamos com brilho nos olhos e garantimos soluções." },
+  { title: "Qualidade", desc: "Melhoramos continuamente tudo o que está à nossa volta." },
+  { title: "Resiliência", desc: "Nos adaptamos a mudanças e persistimos nos obstáculos." },
+  { title: "Gente", desc: "Valorizamos as melhores pessoas e o trabalho em equipe." },
+];
+
+const About = () => {
+  return (
+    <section id="sobre" className="section-padding" style={{ background: "var(--section-gradient)" }}>
+      <div className="container mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary mb-4">
+            Sobre a empresa
+          </h2>
+          <div className="w-16 h-1 bg-secondary mx-auto mb-6 rounded-full" />
+          <p className="max-w-3xl mx-auto text-muted-foreground leading-relaxed">
+            A Rocha & Marcelle Serviços nasceu da união entre experiência técnica, visão empreendedora e compromisso com excelência.
+            Fundada por Magno S. Rocha e sua esposa, a empresa oferece soluções completas em manutenção e melhorias para residências, condomínios e empresas.
+          </p>
+        </motion.div>
+
+        {/* Mission, Vision */}
+        <div className="grid md:grid-cols-2 gap-8 mb-16">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="bg-card p-8 rounded-xl shadow-lg border border-border"
+          >
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center">
+                <Target className="text-secondary" size={24} />
+              </div>
+              <h3 className="text-xl font-heading font-bold text-primary">Missão</h3>
+            </div>
+            <p className="text-muted-foreground leading-relaxed">
+              Encantar nossos clientes com atendimento excepcional, com a melhor experiência de contratação de serviços e com entrega de resultados que gerem momentos marcantes em suas vidas.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="bg-card p-8 rounded-xl shadow-lg border border-border"
+          >
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center">
+                <Eye className="text-secondary" size={24} />
+              </div>
+              <h3 className="text-xl font-heading font-bold text-primary">Visão</h3>
+            </div>
+            <p className="text-muted-foreground leading-relaxed">
+              Ser a maior referência em prestação de serviços de manutenção do Brasil.
+            </p>
+          </motion.div>
+        </div>
+
+        {/* Values */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-8"
+        >
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <Heart className="text-secondary" size={24} />
+            <h3 className="text-2xl font-heading font-bold text-primary">Nossos valores</h3>
+          </div>
+        </motion.div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {values.map((v, i) => (
+            <motion.div
+              key={v.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="bg-card p-6 rounded-lg border border-border hover:shadow-md hover:border-secondary/30 transition-all"
+            >
+              <h3 className="font-heading font-semibold text-primary mb-2">{v.title}</h3>
+              <p className="text-sm text-muted-foreground">{v.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;
