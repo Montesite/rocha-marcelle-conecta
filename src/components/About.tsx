@@ -58,13 +58,13 @@ const About = () => {
           >
             <img
               src={teamImg}
-              alt="Equipe da Rocha & Marcelle Serviços"
+              alt="Ferramentas profissionais de manutenção organizadas"
               className="rounded-xl shadow-2xl w-full object-cover aspect-[4/3]"
               loading="lazy"
             />
             <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-secondary rounded-xl flex items-center justify-center shadow-lg">
               <span className="text-secondary-foreground font-heading font-bold text-center text-xs leading-tight px-2">
-                Equipe qualificada
+                Ferramentas profissionais
               </span>
             </div>
           </motion.div>
@@ -145,7 +145,7 @@ const About = () => {
         >
           <img
             src={familiaImg}
-            alt="Família satisfeita em casa renovada"
+            alt="Sala de estar moderna renovada"
             className="rounded-xl shadow-2xl w-full object-cover aspect-[4/3]"
             loading="lazy"
           />
