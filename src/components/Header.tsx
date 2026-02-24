@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo.png";
 
@@ -31,37 +32,54 @@ const Header = () => {
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+    <motion.header
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-primary shadow-lg"
-          : "bg-primary/95"
+          ? "bg-primary shadow-lg backdrop-blur-md"
+          : "bg-primary/90 backdrop-blur-sm"
       }`}
     >
       <div className="container mx-auto flex items-center justify-between py-3 px-4">
         <a href="#inicio" onClick={() => handleClick("#inicio")} className="flex items-center gap-2">
-          <img src={logo} alt="Logo Rocha & Marcelle Serviços" className="h-12 w-auto" />
+          <motion.img
+            src={logo}
+            alt="Logo Rocha & Marcelle Serviços"
+            className="h-12 w-auto"
+            whileHover={{ scale: 1.05 }}
+            transition={{ type: "spring", stiffness: 300 }}
+          />
         </a>
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-8" aria-label="Navegação principal">
-          {navItems.map((item) => (
-            <button
+          {navItems.map((item, i) => (
+            <motion.button
               key={item.href}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 + i * 0.1 }}
               onClick={() => handleClick(item.href)}
-              className="text-primary-foreground/80 hover:text-secondary font-medium text-sm tracking-wide transition-colors"
+              className="text-primary-foreground/80 hover:text-secondary font-medium text-sm tracking-wide transition-colors relative line-grow"
             >
               {item.label}
-            </button>
+            </motion.button>
           ))}
-          <a
+          <motion.a
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.8 }}
             href="https://wa.me/5541985033339"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-secondary text-secondary-foreground font-semibold px-5 py-2 rounded-md text-sm hover:brightness-110 transition-all"
+            className="bg-secondary text-secondary-foreground font-semibold px-5 py-2 rounded-md text-sm hover:brightness-110 hover:scale-105 transition-all duration-300"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
           >
             Fale conosco
-          </a>
+          </motion.a>
         </nav>
 
         {/* Mobile toggle */}
@@ -70,33 +88,53 @@ const Header = () => {
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
         >
-          {isOpen ? <X size={28} /> : <Menu size={28} />}
+          <motion.div
+            animate={{ rotate: isOpen ? 90 : 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            {isOpen ? <X size={28} /> : <Menu size={28} />}
+          </motion.div>
         </button>
       </div>
 
       {/* Mobile nav */}
-      {isOpen && (
-        <nav className="md:hidden bg-primary border-t border-primary-foreground/10 px-4 pb-4" aria-label="Navegação mobile">
-          {navItems.map((item) => (
-            <button
-              key={item.href}
-              onClick={() => handleClick(item.href)}
-              className="block w-full text-left text-primary-foreground/80 hover:text-secondary py-3 font-medium transition-colors"
-            >
-              {item.label}
-            </button>
-          ))}
-          <a
-            href="https://wa.me/5541985033339"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block mt-2 bg-secondary text-secondary-foreground font-semibold px-5 py-3 rounded-md text-center hover:brightness-110 transition-all"
+      <AnimatePresence>
+        {isOpen && (
+          <motion.nav
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="md:hidden bg-primary border-t border-primary-foreground/10 px-4 overflow-hidden"
+            aria-label="Navegação mobile"
           >
-            Fale conosco
-          </a>
-        </nav>
-      )}
-    </header>
+            {navItems.map((item, i) => (
+              <motion.button
+                key={item.href}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.05 }}
+                onClick={() => handleClick(item.href)}
+                className="block w-full text-left text-primary-foreground/80 hover:text-secondary py-3 font-medium transition-colors"
+              >
+                {item.label}
+              </motion.button>
+            ))}
+            <motion.a
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+              href="https://wa.me/5541985033339"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block mt-2 mb-4 bg-secondary text-secondary-foreground font-semibold px-5 py-3 rounded-md text-center hover:brightness-110 transition-all"
+            >
+              Fale conosco
+            </motion.a>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 };
 
