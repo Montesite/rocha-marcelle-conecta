@@ -12,7 +12,6 @@ const Plans = () => {
         backgroundImage: `url(${plansBg})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
-        backgroundAttachment: "fixed",
       }}
     >
       <div className="absolute inset-0 bg-black/70" />
@@ -33,7 +32,7 @@ const Plans = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
             Clube de descontos
           </h2>
           <motion.div
@@ -80,13 +79,13 @@ const Plans = () => {
                 Plano recomendado
               </div>
 
-              <div className="p-8">
+              <div className="p-5 sm:p-8">
                 <h3 className="font-heading font-bold text-primary-foreground text-2xl mb-2">
                   Clube de manutenção
                 </h3>
                 <div className="flex items-baseline gap-1 mb-6">
                   <motion.span
-                    className="text-4xl font-heading font-bold text-secondary"
+                    className="text-3xl sm:text-4xl font-heading font-bold text-secondary"
                     initial={{ opacity: 0, scale: 0.5 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}

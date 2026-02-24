@@ -32,7 +32,7 @@ const CounterNumber = ({ value, suffix }: { value: number; suffix: string }) => 
   }, [isInView, value]);
 
   return (
-    <span ref={ref} className="text-4xl md:text-5xl font-heading font-bold text-secondary">
+    <span ref={ref} className="text-2xl sm:text-4xl md:text-5xl font-heading font-bold text-secondary">
       {count}{suffix}
     </span>
   );
@@ -40,13 +40,13 @@ const CounterNumber = ({ value, suffix }: { value: number; suffix: string }) => 
 
 const StatsCounter = () => {
   return (
-    <section className="relative py-16 bg-primary overflow-hidden">
+    <section className="relative py-10 sm:py-16 bg-primary overflow-hidden">
       {/* Decorative elements */}
       <div className="absolute top-0 left-0 w-64 h-64 bg-secondary/5 rounded-full -translate-x-1/2 -translate-y-1/2" />
       <div className="absolute bottom-0 right-0 w-48 h-48 bg-secondary/5 rounded-full translate-x-1/2 translate-y-1/2" />
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
           {stats.map((stat, i) => (
             <motion.div
               key={stat.label}
@@ -56,8 +56,8 @@ const StatsCounter = () => {
               transition={{ delay: i * 0.15, duration: 0.6 }}
               className="text-center group"
             >
-              <div className="w-16 h-16 mx-auto mb-4 bg-secondary/10 rounded-full flex items-center justify-center group-hover:bg-secondary/20 transition-colors duration-300 group-hover:scale-110 transform">
-                <stat.icon className="text-secondary" size={28} />
+              <div className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-3 sm:mb-4 bg-secondary/10 rounded-full flex items-center justify-center group-hover:bg-secondary/20 transition-colors duration-300 group-hover:scale-110 transform">
+                <stat.icon className="text-secondary" size={22} />
               </div>
               <CounterNumber value={stat.value} suffix={stat.suffix} />
               <p className="text-primary-foreground/60 text-sm mt-2 font-medium">{stat.label}</p>

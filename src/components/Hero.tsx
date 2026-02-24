@@ -6,7 +6,7 @@ const Hero = () => {
   return (
     <section
       id="inicio"
-      className="relative min-h-screen flex items-center pt-20 overflow-hidden"
+      className="relative min-h-[100dvh] flex items-center pt-20 pb-8 overflow-hidden"
       style={{
         backgroundImage: `url(${heroBg})`,
         backgroundSize: "cover",
@@ -18,12 +18,12 @@ const Hero = () => {
 
       {/* Decorative circles */}
       <motion.div
-        className="absolute top-20 right-10 w-72 h-72 rounded-full border border-primary-foreground/5"
+        className="absolute top-20 right-10 w-48 md:w-72 h-48 md:h-72 rounded-full border border-primary-foreground/5 hidden sm:block"
         animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.5, 0.3] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
-        className="absolute bottom-20 right-40 w-48 h-48 rounded-full border border-secondary/10"
+        className="absolute bottom-20 right-40 w-32 md:w-48 h-32 md:h-48 rounded-full border border-secondary/10 hidden sm:block"
         animate={{ scale: [1, 1.15, 1], opacity: [0.2, 0.4, 0.2] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
       />
@@ -33,7 +33,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="max-w-2xl"
+          className="max-w-2xl w-full"
         >
           <motion.div
             initial={{ width: 0 }}
@@ -46,7 +46,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-primary-foreground leading-tight mb-4"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-heading font-bold text-primary-foreground leading-tight mb-4"
           >
             Rocha & Marcelle{" "}
             <span className="text-gradient">Serviços</span>
@@ -56,7 +56,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-lg md:text-xl text-primary-foreground/80 mb-8 font-body leading-relaxed"
+            className="text-base sm:text-lg md:text-xl lg:text-2xl text-primary-foreground/80 mb-6 sm:mb-8 font-body leading-relaxed"
           >
             Soluções completas em manutenção predial e residencial. Cuidamos do seu imóvel com propósito, qualidade e respeito.
           </motion.h2>
@@ -80,7 +80,7 @@ const Hero = () => {
               href="https://wa.me/5541985033339"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-secondary text-secondary-foreground font-bold px-8 py-4 rounded-lg text-lg hover:brightness-110 hover:scale-105 transition-all duration-300 hover-glow"
+              className="inline-flex items-center justify-center gap-2 bg-secondary text-secondary-foreground font-bold px-6 py-3 sm:px-8 sm:py-4 rounded-lg text-base sm:text-lg hover:brightness-110 hover:scale-105 transition-all duration-300 hover-glow"
             >
               <Phone size={20} />
               Solicitar orçamento
@@ -93,7 +93,7 @@ const Hero = () => {
                   window.scrollTo({ top, behavior: "smooth" });
                 }
               }}
-              className="inline-flex items-center justify-center gap-2 border-2 border-primary-foreground/40 text-primary-foreground font-semibold px-8 py-4 rounded-lg text-lg hover:bg-primary-foreground/10 hover:border-primary-foreground/60 transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 border-2 border-primary-foreground/40 text-primary-foreground font-semibold px-6 py-3 sm:px-8 sm:py-4 rounded-lg text-base sm:text-lg hover:bg-primary-foreground/10 hover:border-primary-foreground/60 transition-all duration-300"
             >
               Nossos serviços
             </button>
@@ -104,7 +104,7 @@ const Hero = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 1 }}
-            className="flex flex-wrap gap-6 text-primary-foreground/70 text-sm"
+            className="flex flex-wrap gap-4 sm:gap-6 text-primary-foreground/70 text-xs sm:text-sm"
           >
             {[
               { icon: Shield, text: "Profissionais qualificados" },
