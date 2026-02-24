@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Phone, Shield, Star, CheckCircle } from "lucide-react";
+import { Phone, Shield, Star, CheckCircle, ShoppingBag } from "lucide-react";
+import { Link } from "react-router-dom";
 import heroBg from "@/assets/hero-bg.jpg";
 
 const Hero = () => {
@@ -97,6 +98,13 @@ const Hero = () => {
             >
               Nossos serviços
             </button>
+            <Link
+              to="/vitrine"
+              className="inline-flex items-center justify-center gap-2 bg-primary-foreground/10 border-2 border-secondary/50 text-secondary font-semibold px-6 py-3 sm:px-8 sm:py-4 rounded-lg text-base sm:text-lg hover:bg-secondary/20 hover:border-secondary transition-all duration-300"
+            >
+              <ShoppingBag size={20} />
+              Ver produtos
+            </Link>
           </motion.div>
 
           {/* Trust badges */}

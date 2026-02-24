@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import {
-  Zap, Droplets, Flame, Paintbrush, Wrench, LayoutGrid, Hammer, ClipboardCheck,
+  Zap, Droplets, Flame, Paintbrush, Wrench, LayoutGrid, Hammer, ClipboardCheck, ShoppingBag, ArrowRight,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import servicesBg from "@/assets/services-bg.jpg";
 
 const categories = [
@@ -95,17 +96,37 @@ const Services = () => {
           ))}
         </div>
 
-        {/* Products note */}
+        {/* Vitrine CTA Section */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-12 bg-secondary/10 backdrop-blur-sm rounded-xl p-6 md:p-8 text-center border border-secondary/20 shimmer"
+          transition={{ duration: 0.6 }}
+          className="mt-16 relative rounded-2xl overflow-hidden border border-secondary/30"
         >
-          <h3 className="font-heading font-bold text-primary-foreground mb-2">Também fornecemos materiais</h3>
-          <p className="text-primary-foreground/70 text-sm max-w-xl mx-auto">
-            Oferecemos a revenda de produtos da área da construção civil que complementam nossos serviços, criando um ecossistema completo de mão de obra e material para maior comodidade.
-          </p>
+          <div className="absolute inset-0 bg-gradient-to-r from-secondary/20 via-secondary/5 to-secondary/20" />
+          <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 p-8 md:p-12">
+            <div className="flex-1 text-center md:text-left">
+              <div className="inline-flex items-center gap-2 bg-secondary/20 text-secondary px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
+                <ShoppingBag size={16} />
+                Vitrine de Produtos
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-heading font-bold text-primary-foreground mb-3">
+                Materiais e produtos para sua obra
+              </h3>
+              <p className="text-primary-foreground/70 max-w-lg text-sm sm:text-base">
+                Além dos nossos serviços, oferecemos uma linha completa de produtos da construção civil. Confira nossa vitrine e encontre tudo o que precisa em um só lugar.
+              </p>
+            </div>
+            <Link
+              to="/vitrine"
+              className="group inline-flex items-center gap-3 bg-secondary text-secondary-foreground font-bold px-8 py-4 rounded-xl text-lg hover:brightness-110 hover:scale-105 transition-all duration-300 hover-glow shrink-0"
+            >
+              <ShoppingBag size={22} />
+              Conferir vitrine
+              <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
         </motion.div>
       </div>
     </section>
