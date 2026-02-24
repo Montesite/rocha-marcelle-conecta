@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { Target, Eye, Heart } from "lucide-react";
 import aboutBg from "@/assets/about-bg.jpg";
+import teamImg from "@/assets/team.jpg";
+import familiaImg from "@/assets/familia-feliz.jpg";
 
 const values = [
   { title: "Clientes", desc: "Encantamos nossos clientes com experiências extraordinárias." },
@@ -27,22 +29,46 @@ const About = () => {
       <div className="absolute inset-0 bg-black/75" />
 
       <div className="container mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
-            Sobre a empresa
-          </h2>
-          <div className="w-16 h-1 bg-secondary mx-auto mb-6 rounded-full" />
-          <p className="max-w-3xl mx-auto text-primary-foreground/80 leading-relaxed">
-            A Rocha & Marcelle Serviços nasceu da união entre experiência técnica, visão empreendedora e compromisso com excelência.
-            Fundada por Magno S. Rocha e sua esposa, a empresa oferece soluções completas em manutenção e melhorias para residências, condomínios e empresas.
-          </p>
-        </motion.div>
+        {/* Intro com imagem da equipe */}
+        <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
+              Sobre a empresa
+            </h2>
+            <div className="w-16 h-1 bg-secondary mb-6 rounded-full" />
+            <p className="text-primary-foreground/80 leading-relaxed mb-4">
+              A Rocha & Marcelle Serviços nasceu da união entre experiência técnica, visão empreendedora e compromisso com excelência.
+            </p>
+            <p className="text-primary-foreground/80 leading-relaxed">
+              Fundada por Magno S. Rocha e sua esposa, a empresa oferece soluções completas em manutenção e melhorias para residências, condomínios e empresas.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="relative"
+          >
+            <img
+              src={teamImg}
+              alt="Equipe da Rocha & Marcelle Serviços"
+              className="rounded-xl shadow-2xl w-full object-cover aspect-[4/3]"
+              loading="lazy"
+            />
+            <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-secondary rounded-xl flex items-center justify-center shadow-lg">
+              <span className="text-secondary-foreground font-heading font-bold text-center text-xs leading-tight px-2">
+                Equipe qualificada
+              </span>
+            </div>
+          </motion.div>
+        </div>
 
         {/* Mission, Vision */}
         <div className="grid md:grid-cols-2 gap-8 mb-16">
@@ -94,7 +120,7 @@ const About = () => {
           </div>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {values.map((v, i) => (
             <motion.div
               key={v.title}
@@ -109,6 +135,32 @@ const About = () => {
             </motion.div>
           ))}
         </div>
+
+        {/* Imagem extra - resultado de trabalho */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="grid md:grid-cols-2 gap-8 items-center"
+        >
+          <img
+            src={familiaImg}
+            alt="Família satisfeita em casa renovada"
+            className="rounded-xl shadow-2xl w-full object-cover aspect-[4/3]"
+            loading="lazy"
+          />
+          <div>
+            <h3 className="text-2xl font-heading font-bold text-primary-foreground mb-4">
+              Seu lar merece o melhor cuidado
+            </h3>
+            <p className="text-primary-foreground/80 leading-relaxed mb-4">
+              Entendemos que o imóvel funciona como um sistema — e não como setores isolados. Por isso, oferecemos uma atuação integrada que garante resultados completos.
+            </p>
+            <p className="text-primary-foreground/80 leading-relaxed">
+              Atendemos residências, condomínios e empresas com a mesma dedicação e excelência, sempre buscando superar as expectativas dos nossos clientes.
+            </p>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

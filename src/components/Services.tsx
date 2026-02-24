@@ -3,6 +3,10 @@ import {
   Zap, Droplets, Flame, Paintbrush, Wrench, LayoutGrid, Hammer, ClipboardCheck,
 } from "lucide-react";
 import servicesBg from "@/assets/services-bg.jpg";
+import imgEletrica from "@/assets/service-eletrica.jpg";
+import imgHidraulica from "@/assets/service-hidraulica.jpg";
+import imgPintura from "@/assets/service-pintura.jpg";
+import imgBanheiro from "@/assets/result-banheiro.jpg";
 
 const categories = [
   {
@@ -143,6 +147,31 @@ const Services = () => {
             </motion.div>
           ))}
         </div>
+
+        {/* Galeria de serviços */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4"
+        >
+          {[
+            { src: imgEletrica, alt: "Serviço de instalação elétrica" },
+            { src: imgHidraulica, alt: "Serviço de manutenção hidráulica" },
+            { src: imgPintura, alt: "Serviço de pintura residencial" },
+            { src: imgBanheiro, alt: "Banheiro reformado pela equipe" },
+          ].map((img) => (
+            <div key={img.alt} className="relative overflow-hidden rounded-xl group">
+              <img
+                src={img.src}
+                alt={img.alt}
+                className="w-full aspect-square object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors" />
+            </div>
+          ))}
+        </motion.div>
 
         {/* Products note */}
         <motion.div

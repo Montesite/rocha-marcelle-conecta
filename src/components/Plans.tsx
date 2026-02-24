@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Check, Star } from "lucide-react";
 import plansBg from "@/assets/plans-bg.jpg";
+import imgBanheiro from "@/assets/result-banheiro.jpg";
 
 const Plans = () => {
   return (
@@ -33,12 +34,27 @@ const Plans = () => {
           </p>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          className="max-w-md mx-auto"
-        >
+        <div className="grid md:grid-cols-2 gap-8 items-center max-w-4xl mx-auto">
+          {/* Imagem lateral */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="hidden md:block"
+          >
+            <img
+              src={imgBanheiro}
+              alt="Resultado de manutenção residencial"
+              className="rounded-xl shadow-2xl w-full object-cover aspect-[3/4]"
+              loading="lazy"
+            />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+          >
           <div className="relative bg-black/40 backdrop-blur-sm rounded-2xl shadow-xl border-2 border-secondary overflow-hidden">
             {/* Badge */}
             <div className="bg-secondary text-secondary-foreground text-center py-2 font-heading font-bold text-sm flex items-center justify-center gap-2">
@@ -81,6 +97,7 @@ const Plans = () => {
             </div>
           </div>
         </motion.div>
+        </div>
       </div>
     </section>
   );
