@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ShoppingBag } from "lucide-react";
+import { useNavigate, useLocation } from "react-router-dom";
 import logo from "@/assets/logo.png";
 
 const navItems = [
@@ -12,6 +13,8 @@ const navItems = [
 ];
 
 const Header = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -23,11 +26,23 @@ const Header = () => {
 
   const handleClick = (href: string) => {
     setIsOpen(false);
-    const el = document.querySelector(href);
-    if (el) {
-      const offset = 80;
-      const top = el.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: "smooth" });
+    if (location.pathname !== "/") {
+      navigate("/");
+      setTimeout(() => {
+        const el = document.querySelector(href);
+        if (el) {
+          const offset = 80;
+          const top = el.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: "smooth" });
+        }
+      }, 300);
+    } else {
+      const el = document.querySelector(href);
+      if (el) {
+        const offset = 80;
+        const top = el.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
     }
   };
 
@@ -67,6 +82,16 @@ const Header = () => {
               {item.label}
             </motion.button>
           ))}
+          <motion.button
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.75 }}
+            onClick={() => { setIsOpen(false); navigate("/vitrine"); }}
+            className="flex items-center gap-1.5 text-secondary hover:text-secondary/80 font-semibold text-sm tracking-wide transition-colors"
+          >
+            <ShoppingBag size={16} />
+            Vitrine
+          </motion.button>
           <motion.a
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -120,6 +145,16 @@ const Header = () => {
                 {item.label}
               </motion.button>
             ))}
+            <motion.button
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.25 }}
+              onClick={() => { setIsOpen(false); navigate("/vitrine"); }}
+              className="flex items-center gap-2 w-full text-left text-secondary py-3 font-semibold transition-colors"
+            >
+              <ShoppingBag size={18} />
+              Vitrine de Produtos
+            </motion.button>
             <motion.a
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
