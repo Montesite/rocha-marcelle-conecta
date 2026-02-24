@@ -1,10 +1,23 @@
 import { motion } from "framer-motion";
 import { Check, Star } from "lucide-react";
+import plansBg from "@/assets/plans-bg.jpg";
 
 const Plans = () => {
   return (
-    <section id="planos" className="section-padding" style={{ background: "var(--section-gradient)" }}>
-      <div className="container mx-auto">
+    <section
+      id="planos"
+      className="section-padding relative"
+      style={{
+        backgroundImage: `url(${plansBg})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+      }}
+    >
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-background/93" />
+
+      <div className="container mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

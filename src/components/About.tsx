@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Target, Eye, Heart } from "lucide-react";
+import aboutBg from "@/assets/about-bg.jpg";
 
 const values = [
   { title: "Clientes", desc: "Encantamos nossos clientes com experiências extraordinárias." },
@@ -12,8 +13,20 @@ const values = [
 
 const About = () => {
   return (
-    <section id="sobre" className="section-padding" style={{ background: "var(--section-gradient)" }}>
-      <div className="container mx-auto">
+    <section
+      id="sobre"
+      className="section-padding relative"
+      style={{
+        backgroundImage: `url(${aboutBg})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+      }}
+    >
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-background/95" />
+
+      <div className="container mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
