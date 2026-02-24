@@ -34,7 +34,6 @@ const About = () => {
         backgroundImage: `url(${aboutBg})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
-        backgroundAttachment: "fixed",
       }}
     >
       {/* Overlay escuro */}
@@ -53,7 +52,7 @@ const About = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
               Sobre a empresa
             </h2>
             <motion.div
@@ -89,7 +88,7 @@ const About = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.5, type: "spring", stiffness: 200 }}
-              className="absolute -bottom-4 -right-4 w-24 h-24 bg-secondary rounded-xl flex items-center justify-center shadow-lg float-animation"
+              className="absolute -bottom-4 -right-4 w-20 h-20 sm:w-24 sm:h-24 bg-secondary rounded-xl flex items-center justify-center shadow-lg float-animation"
             >
               <span className="text-secondary-foreground font-heading font-bold text-center text-xs leading-tight px-2">
                 Ferramentas profissionais
@@ -105,7 +104,7 @@ const About = () => {
             whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="bg-black/30 backdrop-blur-sm p-8 rounded-xl shadow-lg border border-primary-foreground/10 hover-lift hover-glow"
+            className="bg-black/30 backdrop-blur-sm p-5 sm:p-8 rounded-xl shadow-lg border border-primary-foreground/10 hover-lift hover-glow"
           >
             <div className="flex items-center gap-3 mb-4">
               <motion.div
@@ -127,7 +126,7 @@ const About = () => {
             whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="bg-black/30 backdrop-blur-sm p-8 rounded-xl shadow-lg border border-primary-foreground/10 hover-lift hover-glow"
+            className="bg-black/30 backdrop-blur-sm p-5 sm:p-8 rounded-xl shadow-lg border border-primary-foreground/10 hover-lift hover-glow"
           >
             <div className="flex items-center gap-3 mb-4">
               <motion.div
@@ -207,7 +206,7 @@ const About = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h3 className="text-2xl font-heading font-bold text-primary-foreground mb-4">
+            <h3 className="text-xl sm:text-2xl font-heading font-bold text-primary-foreground mb-4">
               Seu lar merece o melhor cuidado
             </h3>
             <motion.div

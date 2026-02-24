@@ -14,12 +14,12 @@ const ctaItems = [
 
 const ScrollingBanner = () => {
   return (
-    <section className="py-6 bg-secondary overflow-hidden">
+    <section className="py-3 sm:py-6 bg-secondary overflow-hidden">
       <div className="flex animate-[scroll_20s_linear_infinite] whitespace-nowrap">
         {[...ctaItems, ...ctaItems, ...ctaItems].map((item, i) => (
           <span
             key={i}
-            className="inline-flex items-center gap-3 mx-6 text-secondary-foreground font-heading font-semibold text-lg"
+            className="inline-flex items-center gap-2 sm:gap-3 mx-3 sm:mx-6 text-secondary-foreground font-heading font-semibold text-sm sm:text-lg"
           >
             {item}
             <ArrowRight size={16} className="opacity-50" />

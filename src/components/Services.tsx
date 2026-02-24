@@ -34,7 +34,6 @@ const Services = () => {
         backgroundImage: `url(${servicesBg})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
-        backgroundAttachment: "fixed",
       }}
     >
       <div className="absolute inset-0 bg-black/80" />
@@ -50,7 +49,7 @@ const Services = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
             Nossos serviços
           </h2>
           <motion.div
@@ -65,7 +64,7 @@ const Services = () => {
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
           {categories.map((cat, i) => (
             <motion.div
               key={cat.title}
@@ -75,7 +74,7 @@ const Services = () => {
               whileInView="visible"
               viewport={{ once: true }}
               whileHover={{ y: -8, transition: { duration: 0.3 } }}
-              className="group bg-card/10 backdrop-blur-sm rounded-xl p-6 border border-primary-foreground/10 hover:border-secondary/40 hover:bg-card/20 transition-all duration-300 hover-glow"
+              className="group bg-card/10 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-primary-foreground/10 hover:border-secondary/40 hover:bg-card/20 transition-all duration-300 hover-glow"
             >
               <motion.div
                 className="w-12 h-12 bg-secondary/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-secondary/30 transition-all duration-300"
