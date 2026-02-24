@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Check, Star, Sparkles } from "lucide-react";
 import plansBg from "@/assets/plans-bg.jpg";
-import imgBanheiro from "@/assets/result-banheiro.jpg";
+import imgTools from "@/assets/plans-tools.jpg";
 
 const Plans = () => {
   return (
@@ -57,7 +57,7 @@ const Plans = () => {
             className="hidden md:block overflow-hidden rounded-xl"
           >
             <motion.img
-              src={imgBanheiro}
+              src={imgTools}
               alt="Resultado de manutenção residencial"
               className="w-full object-cover aspect-[3/4] rounded-xl shadow-2xl"
               loading="lazy"
